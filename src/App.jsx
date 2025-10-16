@@ -1,27 +1,97 @@
-import React from 'react'
-import NavBar from './Components/NavBar/NavBar'
-import {Routes,Route,Navigate} from 'react-router-dom'
-import AddContact from './Components/Contacts/AddContact/AddContact'
-import EditContact from './Components/Contacts/EditContact/EditContact'
-import ViewContact from './Components/Contacts/ViewContact/ViewContact'
-import ContactList from './Components/Contacts/ConatctList/ContactList'
+import React, { useState, useEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import LoginPage from "./component/employeeAuth/LoginPage";
+import RegisterPage from "./component/employeeAuth/RegisterPage";
+import EmployeeDashboard from "./component/employeeDashboard/EmployeeDashboard";
+import AdminDashboard from "./component/AdminDashboard/AdminDashboard";
+import LeaveRequestUpdate from "./component/employeeDashboard/LeaveRequestUpdate";
+import { ToastContainer } from 'react-toastify';
+import LeaveApprovelDashboard from "./component/employeeDashboard/LeaveApprovelDashboard";
+import Profile from "./component/NavBar/Profile";
 
+const App = () => {
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
-export default function App() {
+  const getStoredRole = () => {
+    const emp = JSON.parse(localStorage.getItem("employee"));
+    const adm = JSON.parse(localStorage.getItem("admin"));
+    return emp?.role || adm?.role || null;
+  };
+  
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme");
+    setIsDarkMode(savedTheme === "dark");
+    document.body.className = savedTheme === "dark" ? "dark-mode" : "";
+  }, []);
+
+  const [userRole, setUserRole] = useState(getStoredRole());
+  
+  const toggleTheme = () => {
+    const newTheme = isDarkMode ? "" : "dark";
+    setIsDarkMode(!isDarkMode);
+    document.body.className = newTheme === "dark" ? "dark-mode" : "";
+    localStorage.setItem("theme", newTheme);
+  };
+
   return (
     <>
-    <NavBar/>
-    <Routes>
-    <Route path='/' element={<Navigate to={'/contacts/list'}/>} />
-    <Route path='/contacts/list' element={<ContactList/>} />
-    <Route path='/contacts/add' element={<AddContact/>} />
-    <Route path="/contacts/edit/:contactId" element={<EditContact />} />
-    <Route path='/contacts/view/:contactId' element={<ViewContact/>} />
-    <Route/>
-
-
-    </Routes>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Navigate to="/login-page" />} />
+          <Route path="/login-page" element={<LoginPage setUserRole={setUserRole} />} />
+          <Route path="/registeration-page" element={<RegisterPage />} />
+          <Route path="/profile" element={<Profile/>}/>
+          
+          
+          {/* Protected Routes */}
+          <Route
+            path="/employee-dashboard"
+            element={
+              userRole === "employee" ? (
+                <EmployeeDashboard isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
+              ) : (
+                <Navigate to="/login-page" />
+              )
+            }
+          />
+          
+          <Route
+            path="/leave-approvel-dashboard"
+            element={
+              userRole === "employee" ? (
+                <LeaveApprovelDashboard isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
+              ) : (
+                <Navigate to="/login-page" />
+              )
+            }
+          />
+          
+          <Route
+            path="/admin-dashboard"
+            element={
+              userRole === "admin" ? (
+                <AdminDashboard isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
+              ) : (
+                <Navigate to="/login-page" />
+              )
+            }
+          />
+          
+          <Route
+            path="/leave/update/:requestId"
+            element={
+              userRole === "employee" ? (
+                <LeaveRequestUpdate isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
+              ) : (
+                <Navigate to="/login-page" />
+              )
+            }
+          />
+        </Routes>
+      </BrowserRouter>
+      <ToastContainer />
     </>
-  )
-}
+  );
+};
 
+export default App;

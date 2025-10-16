@@ -1,0 +1,184 @@
+/* General body styles */
+body {
+  font-family: 'Times New Roman', Times, serif; 
+  background: linear-gradient(to top, #ffffff 0%, #dcdcdc 100%);   transition: background 0.3s ease-in-out, color 0.3s ease-in-out; /* Smooth transition */
+}
+
+/* Dark mode styles */
+body.dark-mode {
+  background: #121212 !important;  /* Ensures full dark background */
+  color: #ffffff;
+}
+
+/* Login card styles */
+.login-card {
+  background: #2a2d3b;
+  border-radius: 10px;
+  padding: 30px;
+  color: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.login-card .form-group input {
+  background-color: #3b3f52;
+  color: whitesmoke;
+  border: none;
+  outline: none;
+  padding: .375rem .75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.login-card .form-group input:focus {
+  box-shadow: none;
+  background-color: #3b3f52;
+}
+
+.login-card .btn-primary {
+  background-color: #23d5ab;
+  border: none;
+  width: 100%;
+}
+
+.login-card .btn-primary:hover {
+  background-color: #1a8b9f;
+}
+
+.login-card .login-header {
+  text-align: center;
+  font-size: 1.5rem;
+  margin-top: -40px;
+  margin-bottom: 40px;
+}
+
+.login-card .login-header span {
+  background: #23d5ab;
+  padding: 10px 50px;
+  color: #2a2d3b;
+}
+
+.login-card .form-check-label,
+.login-card .form-check a {
+  color: #23d5ab;
+  text-decoration: none;
+}
+
+.login-card .form-check-input {
+  border: 2px solid #23d5ab !important;
+}
+
+/* Form check box styles */
+.form-check-input:checked::after {
+  color: #23d5ab !important;
+  font-size: 7px;
+  position: absolute;
+}
+
+
+.login-card .container {
+  display: flex;
+  justify-content: space-around;
+  background-color: #5b5d6d;
+  border-radius: 7px;
+  padding: 3px;
+}
+
+.login-card .container input {
+  display: block;
+  width: 100%;
+  padding: .375rem .75rem;
+  font-size: 1rem;
+  color: whitesmoke;
+  background-color: #5b5d6d;
+  border: none;
+  outline: none !important;
+}
+
+.login-card .container input::placeholder {
+  color: azure;
+}
+
+/* Dark Mode Styles */
+.container.dark-mode,
+.admin-dashboard,
+.user-dashboard {
+  background-color: #3b3b3b;
+  color: #ffffff;
+}
+
+/* Card and List Group styles for dark mode */
+.card {
+  background-color: #1e1e1e;
+  color: #ffffff;
+}
+
+.list-group-item {
+  background-color: #2e2e2e;
+  color: #ffffff;
+}
+
+.list-group-item .badge {
+  color: #ffffff;
+}
+
+.btn:hover {
+  filter: brightness(0.9);
+}
+
+.btn.btn-danger {
+  background-color: #dc3545;
+  border-color: #a71d2a;
+}
+
+/* Input and text area styles */
+input, select, textarea {
+  background-color: #2e2e2e;
+  color: #ffffff;
+  border: 1px solid #444;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.userIcon:hover{
+  transform: scale(1.1);
+  transition: .2s;
+  
+}
+.stat-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 5px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+    }
+    .stat-icon {
+      font-size: 28px;
+      border-radius: 50%;
+      padding: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .approved { background-color: #e6f9f0; color: #28a745; }
+    .pending { background-color: #fff8e1; color: #ffc107; }
+    .requests { background-color: #e4eaf3; color: #0b67d1; }
+    .declined { background-color: #fde7e7; color: #fd0d0d; }
+    .stat-number {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .stat-label {
+      font-size: 14px;
+      color: #6c757d;
+    }
+
+
